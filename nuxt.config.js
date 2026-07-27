@@ -36,7 +36,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'NextFusion Commerce',
+      title: 'NextFlow Commerce',
       meta: [
         {
           name: 'description',

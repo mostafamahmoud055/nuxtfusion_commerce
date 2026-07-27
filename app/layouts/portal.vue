@@ -3,7 +3,7 @@
     <v-app-bar flat elevation="0" color="background" height="80" class="px-4">
       <NuxtLink to="/" class="d-flex align-center text-decoration-none ga-2">
         <v-icon icon="mdi-fire" size="28" class="brand-accent" />
-        <span class="text-h6 font-weight-bold text-high-emphasis">NextFusion</span>
+        <span class="text-h6 font-weight-bold text-high-emphasis">NextFlow</span>
       </NuxtLink>
       <v-spacer />
       <div class="d-flex align-center ga-2">

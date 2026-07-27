@@ -22,7 +22,7 @@
           </v-col>
           <v-col cols="12" md="5" class="pa-4 pa-md-6">
             <img
-              src="https://picsum.photos/seed/nextfusion-hero/800/560"
+              src="https://picsum.photos/seed/nextflow-hero/800/560"
               alt=""
               class="rounded-xl"
               loading="lazy"

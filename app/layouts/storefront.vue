@@ -11,7 +11,7 @@
       <NuxtLink to="/" class="d-flex align-center text-decoration-none ga-2 me-4">
         <v-icon icon="mdi-fire" size="28" class="brand-accent" />
         <span class="text-h6 font-weight-bold text-high-emphasis d-none d-sm-inline">
-          NextFusion
+          NextFlow
         </span>
       </NuxtLink>
 
