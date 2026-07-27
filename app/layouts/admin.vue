@@ -1,0 +1,70 @@
+<template>
+  <v-layout class="app-layout" :class="isRail ? 'is-rail' : 'is-expanded'">
+    <v-app-bar flat elevation="0" color="background" height="80" class="px-4">
+      <NuxtLink to="/admin" class="d-flex align-center text-decoration-none ga-2">
+        <v-icon icon="mdi-fire" size="28" class="brand-accent" />
+        <span class="text-h6 font-weight-bold text-high-emphasis">{{ t('nav.admin') }}</span>
+      </NuxtLink>
+      <v-spacer />
+      <div class="d-flex align-center ga-2">
+        <LanguageToggle />
+        <ThemeToggle />
+        <v-btn variant="text" class="text-none" to="/" prepend-icon="mdi-storefront-outline">
+          {{ t('nav.home') }}
+        </v-btn>
+      </div>
+    </v-app-bar>
+
+    <v-navigation-drawer
+      permanent
+      absolute
+      :rail="isRail"
+      rail-width="88"
+      width="280"
+      color="transparent"
+      border="0"
+      elevation="0"
+    >
+      <div class="sidebar-container" @click="isRail = false">
+        <v-sheet class="floating-sidebar d-flex flex-column py-4" color="surface" elevation="0">
+          <div class="px-4 mb-2 d-flex align-center justify-space-between">
+            <span v-if="!isRail" class="text-body-2 font-weight-bold">{{ t('admin.dashboard') }}</span>
+            <v-btn icon variant="text" size="small" @click.stop="isRail = !isRail">
+              <v-icon :icon="isRail ? 'mdi-menu' : 'mdi-menu-open'" />
+            </v-btn>
+          </div>
+          <v-list density="compact" nav class="px-3">
+            <v-list-item
+              v-for="item in adminNav"
+              :key="item.to"
+              :to="item.to"
+              class="nav-item mb-1"
+              :ripple="false"
+              rounded="lg"
+            >
+              <template #prepend>
+                <div class="nav-icon-wrapper d-flex align-center justify-center me-3">
+                  <v-icon :icon="item.icon" size="20" />
+                </div>
+              </template>
+              <v-list-item-title class="font-weight-medium">{{ t(item.titleKey) }}</v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-sheet>
+      </div>
+    </v-navigation-drawer>
+
+    <v-main>
+      <v-container fluid class="app-page py-6">
+        <slot />
+      </v-container>
+    </v-main>
+  </v-layout>
+</template>
+
+<script setup>
+import { adminNav } from '~/config/adminNav'
+
+const { t } = useAppLocale()
+const isRail = ref(true)
+</script>
