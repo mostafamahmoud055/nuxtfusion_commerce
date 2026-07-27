@@ -72,9 +72,15 @@
                 {{ rule.active ? 'active' : 'inactive' }}
               </v-chip>
             </td>
-            <td class="text-end">
-              <v-btn size="small" variant="tonal" class="text-none" @click="onToggle(rule.id)">
+            <td class="text-end text-nowrap">
+              <v-btn size="small" variant="tonal" class="text-none me-1" @click="onToggle(rule.id)">
                 {{ rule.active ? 'Disable' : 'Enable' }}
+              </v-btn>
+              <v-btn size="small" variant="text" class="text-none" @click="openEdit(rule)">
+                {{ t('common.edit') }}
+              </v-btn>
+              <v-btn size="small" variant="text" color="error" class="text-none" @click="onDelete(rule.id)">
+                {{ t('common.delete') }}
               </v-btn>
             </td>
           </tr>
@@ -85,7 +91,9 @@
 
     <v-dialog v-model="dialog" max-width="560">
       <v-card class="pa-4">
-        <h3 class="text-h6 font-weight-bold mb-4">{{ t('buttons.add') }} · {{ t('admin.discountRules') }}</h3>
+        <h3 class="text-h6 font-weight-bold mb-4">
+          {{ editingId ? t('common.edit') : t('buttons.add') }} · {{ t('admin.discountRules') }}
+        </h3>
         <v-text-field v-model="form.code" label="Code" variant="outlined" hide-details="auto" class="mb-3" />
         <v-text-field v-model="form.name" :label="t('admin.discountRules')" variant="outlined" hide-details="auto" class="mb-3" />
         <v-select
@@ -110,11 +118,12 @@
           type="number"
           variant="outlined"
           hide-details="auto"
-          class="mb-4"
+          class="mb-3"
         />
+        <v-switch v-model="form.active" color="primary" hide-details density="compact" label="Active" class="mb-4" />
         <div class="d-flex justify-end ga-2">
           <v-btn variant="tonal" class="text-none" @click="dialog = false">{{ t('common.cancel') }}</v-btn>
-          <v-btn color="primary" class="text-none" @click="onCreate">{{ t('common.save') }}</v-btn>
+          <v-btn color="primary" class="text-none" @click="onSave">{{ t('common.save') }}</v-btn>
         </div>
       </v-card>
     </v-dialog>
@@ -135,12 +144,14 @@ const { show } = useSnackbar()
 
 const tab = ref('all')
 const dialog = ref(false)
+const editingId = ref(null)
 const form = reactive({
   code: '',
   name: '',
   category: 'coupon',
   type: 'percent',
   value: 10,
+  active: true,
 })
 
 const categoryOptions = ['coupon', 'bxgy', 'bundle', 'seasonal', 'brand', 'invoice', 'product']
@@ -180,31 +191,55 @@ function onToggle(id) {
 }
 
 function openCreate() {
+  editingId.value = null
   form.code = ''
   form.name = ''
   form.category = tab.value === 'all' ? 'coupon' : tab.value
   form.type = 'percent'
   form.value = 10
+  form.active = true
   dialog.value = true
 }
 
-function onCreate() {
-  if (!form.code.trim()) return
+function openEdit(rule) {
+  editingId.value = rule.id
+  form.code = rule.code || ''
+  form.name = rule.name?.[locale.value] || rule.name?.en || ''
+  form.category = rule.category || 'coupon'
+  form.type = rule.type || 'percent'
+  form.value = rule.value ?? 0
+  form.active = !!rule.active
+  dialog.value = true
+}
+
+function onSave() {
+  if (!form.code.trim()) {
+    show(t('common.empty'), 'warning')
+    return
+  }
+  const existing = editingId.value ? admin.getDiscountById(editingId.value) : null
   admin.upsertDiscountRule({
-    id: `disc-${Date.now()}`,
+    id: editingId.value || `disc-${Date.now()}`,
     code: form.code.trim().toUpperCase(),
     name: { en: form.name || form.code, ar: form.name || form.code },
     type: form.type,
     value: Number(form.value) || 0,
-    channels: ['retail'],
-    minSubtotal: 0,
-    maxUses: null,
-    active: true,
-    startsAt: new Date().toISOString(),
-    endsAt: null,
+    channels: existing?.channels || ['retail'],
+    minSubtotal: existing?.minSubtotal ?? 0,
+    maxUses: existing?.maxUses ?? null,
+    active: form.active,
+    startsAt: existing?.startsAt || new Date().toISOString(),
+    endsAt: existing?.endsAt ?? null,
     category: form.category,
+    buyQty: existing?.buyQty,
+    getQty: existing?.getQty,
   })
   dialog.value = false
   show(t('common.save'))
+}
+
+function onDelete(id) {
+  admin.deleteDiscountRule(id)
+  show(t('common.delete'))
 }
 </script>

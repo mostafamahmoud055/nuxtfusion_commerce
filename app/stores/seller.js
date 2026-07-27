@@ -35,6 +35,43 @@ export const useSellerStore = defineStore('seller', () => {
     return product
   }
 
+  function getProductById(id) {
+    return products.value.find((p) => p.id === id) ?? null
+  }
+
+  function upsertProduct(payload = {}) {
+    const id = payload.id || `sp-${Date.now()}`
+    const existing = getProductById(id)
+    const nameEn = payload.name?.en || payload.nameEn || existing?.name?.en || 'New seller product'
+    const nameAr = payload.name?.ar || payload.nameAr || existing?.name?.ar || nameEn
+    const stock = Math.max(0, Number(payload.stock ?? existing?.stock ?? 0))
+    let status = payload.status || existing?.status || 'active'
+    if (stock === 0) status = 'out_of_stock'
+    else if (stock < 10) status = 'low_stock'
+    else if (status === 'out_of_stock' || status === 'low_stock') status = 'active'
+
+    const next = {
+      id,
+      name: { en: nameEn, ar: nameAr },
+      sku: payload.sku || existing?.sku || `SL-${Date.now().toString().slice(-5)}`,
+      price: Number(payload.price ?? existing?.price ?? 0),
+      stock,
+      status,
+      sold: existing?.sold ?? 0,
+    }
+
+    const index = products.value.findIndex((p) => p.id === id)
+    if (index === -1) products.value = [next, ...products.value]
+    else products.value[index] = { ...products.value[index], ...next }
+    return next
+  }
+
+  function deleteProduct(id) {
+    const before = products.value.length
+    products.value = products.value.filter((p) => p.id !== id)
+    return products.value.length < before
+  }
+
   function requestWithdrawal(amount) {
     const value = Number(amount) || 0
     if (value <= 0 || value > availableBalance.value) {
@@ -66,6 +103,9 @@ export const useSellerStore = defineStore('seller', () => {
     availableBalance,
     kpis,
     updateStock,
+    getProductById,
+    upsertProduct,
+    deleteProduct,
     requestWithdrawal,
     updateOrderStatus,
   }

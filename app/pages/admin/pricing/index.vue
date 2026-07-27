@@ -1,10 +1,15 @@
 <template>
   <div>
-    <div class="mb-6">
-      <h1 class="text-h4 font-weight-bold text-high-emphasis dashboard-page-title">
-        {{ t('admin.pricing') }}
-      </h1>
-      <p class="text-body-1 text-medium-emphasis mt-1 mb-0">{{ t('admin.priceLists') }} · {{ t('admin.pricingRules') }}</p>
+    <div class="mb-6 d-flex align-center justify-space-between flex-wrap ga-3">
+      <div>
+        <h1 class="text-h4 font-weight-bold text-high-emphasis dashboard-page-title mb-1">
+          {{ t('admin.pricing') }}
+        </h1>
+        <p class="text-body-2 text-medium-emphasis mb-0">{{ t('admin.priceLists') }} · {{ t('admin.pricingRules') }}</p>
+      </div>
+      <v-btn color="primary" class="text-none" prepend-icon="mdi-plus" @click="openCreate">
+        {{ t('buttons.add') }}
+      </v-btn>
     </div>
 
     <v-row class="mb-4">
@@ -56,14 +61,22 @@
                 {{ list.active ? 'active' : 'inactive' }}
               </v-chip>
             </td>
-            <td class="text-end">
+            <td class="text-end text-nowrap">
+              <v-btn size="small" variant="tonal" class="text-none me-1" @click="onToggle(list.id)">
+                {{ list.active ? 'Disable' : 'Enable' }}
+              </v-btn>
+              <v-btn size="small" variant="text" class="text-none" @click="openEdit(list)">
+                {{ t('common.edit') }}
+              </v-btn>
               <v-btn
                 size="small"
-                variant="tonal"
+                variant="text"
+                color="error"
                 class="text-none"
-                @click="onToggle(list.id)"
+                :disabled="list.isDefault"
+                @click="onDelete(list.id)"
               >
-                {{ list.active ? 'Disable' : 'Enable' }}
+                {{ t('common.delete') }}
               </v-btn>
             </td>
           </tr>
@@ -82,6 +95,41 @@
         </v-col>
       </v-row>
     </v-card>
+
+    <v-dialog v-model="dialog" max-width="560">
+      <v-card class="pa-4">
+        <h3 class="text-h6 font-weight-bold mb-4">
+          {{ editingId ? t('common.edit') : t('buttons.add') }} · {{ t('admin.priceLists') }}
+        </h3>
+        <v-text-field v-model="form.nameEn" label="Name (EN)" variant="outlined" hide-details="auto" class="mb-3" />
+        <v-text-field v-model="form.nameAr" label="Name (AR)" variant="outlined" hide-details="auto" class="mb-3" />
+        <v-select
+          v-model="form.channel"
+          :items="['retail', 'wholesale']"
+          label="Channel"
+          variant="outlined"
+          hide-details="auto"
+          class="mb-3"
+        />
+        <v-select
+          v-model="form.currency"
+          :items="['EGP', 'USD', 'EUR']"
+          :label="t('common.currency')"
+          variant="outlined"
+          hide-details="auto"
+          class="mb-3"
+        />
+        <v-textarea v-model="form.descriptionEn" label="Description (EN)" variant="outlined" rows="2" hide-details="auto" class="mb-3" />
+        <div class="d-flex ga-4 flex-wrap mb-4">
+          <v-switch v-model="form.active" color="primary" hide-details density="compact" label="Active" />
+          <v-switch v-model="form.isDefault" color="primary" hide-details density="compact" label="Default" />
+        </div>
+        <div class="d-flex justify-end ga-2">
+          <v-btn variant="tonal" class="text-none" @click="dialog = false">{{ t('common.cancel') }}</v-btn>
+          <v-btn color="primary" class="text-none" @click="onSave">{{ t('common.save') }}</v-btn>
+        </div>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -94,6 +142,18 @@ definePageMeta({
 const { t, locale } = useAppLocale()
 const admin = useAdminStore()
 const { show } = useSnackbar()
+
+const dialog = ref(false)
+const editingId = ref(null)
+const form = reactive({
+  nameEn: '',
+  nameAr: '',
+  channel: 'retail',
+  currency: 'EGP',
+  descriptionEn: '',
+  active: true,
+  isDefault: false,
+})
 
 const priceLists = computed(() => admin.priceLists)
 
@@ -117,8 +177,60 @@ const pricingRules = [
   'currency',
 ]
 
+function resetForm() {
+  form.nameEn = ''
+  form.nameAr = ''
+  form.channel = 'retail'
+  form.currency = 'EGP'
+  form.descriptionEn = ''
+  form.active = true
+  form.isDefault = false
+}
+
+function openCreate() {
+  editingId.value = null
+  resetForm()
+  dialog.value = true
+}
+
+function openEdit(list) {
+  editingId.value = list.id
+  form.nameEn = list.name?.en || ''
+  form.nameAr = list.name?.ar || ''
+  form.channel = list.channel || 'retail'
+  form.currency = list.currency || 'EGP'
+  form.descriptionEn = list.description?.en || ''
+  form.active = !!list.active
+  form.isDefault = !!list.isDefault
+  dialog.value = true
+}
+
+function onSave() {
+  if (!form.nameEn.trim()) {
+    show(t('common.empty'), 'warning')
+    return
+  }
+  admin.upsertPriceList({
+    id: editingId.value || undefined,
+    nameEn: form.nameEn,
+    nameAr: form.nameAr || form.nameEn,
+    channel: form.channel,
+    currency: form.currency,
+    descriptionEn: form.descriptionEn,
+    active: form.active,
+    isDefault: form.isDefault,
+  })
+  dialog.value = false
+  show(t('common.save'))
+}
+
 function onToggle(id) {
   admin.togglePriceList(id)
   show(t('common.save'))
+}
+
+function onDelete(id) {
+  const ok = admin.deletePriceList(id)
+  show(ok ? t('common.delete') : t('common.empty'), ok ? 'success' : 'warning')
 }
 </script>

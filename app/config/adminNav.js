@@ -10,9 +10,19 @@ export const adminNav = [
     to: '/admin/products',
   },
   {
+    titleKey: 'admin.catalog',
+    icon: 'mdi-shape-outline',
+    to: '/admin/catalog',
+  },
+  {
     titleKey: 'admin.orders',
     icon: 'mdi-package-variant-closed',
     to: '/admin/orders',
+  },
+  {
+    titleKey: 'admin.rfqManagement',
+    icon: 'mdi-file-document-edit-outline',
+    to: '/admin/rfq',
   },
   {
     titleKey: 'admin.customers',
@@ -33,6 +43,11 @@ export const adminNav = [
     titleKey: 'admin.promotions',
     icon: 'mdi-ticket-percent-outline',
     to: '/admin/promotions',
+  },
+  {
+    titleKey: 'admin.reviews',
+    icon: 'mdi-star-outline',
+    to: '/admin/reviews',
   },
   {
     titleKey: 'admin.inventory',

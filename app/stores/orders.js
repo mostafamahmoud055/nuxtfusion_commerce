@@ -119,6 +119,60 @@ export const useOrdersStore = defineStore('orders', () => {
     return order
   }
 
+  function updateOrder(orderId, patch = {}) {
+    const order = getById(orderId)
+    if (!order) return null
+
+    const allowed = [
+      'status',
+      'paymentStatus',
+      'paymentMethod',
+      'customerName',
+      'customerEmail',
+      'shipping',
+      'discount',
+      'notes',
+    ]
+    allowed.forEach((key) => {
+      if (patch[key] !== undefined) order[key] = patch[key]
+    })
+
+    if (patch.shippingAddress) {
+      order.shippingAddress = {
+        ...(order.shippingAddress || {}),
+        ...patch.shippingAddress,
+      }
+    }
+
+    if (Array.isArray(patch.items)) {
+      order.items = patch.items.map((i) => ({
+        ...i,
+        qty: Math.max(1, Number(i.qty) || 1),
+        unitPrice: Number(i.unitPrice) || 0,
+        lineTotal: Math.max(1, Number(i.qty) || 1) * (Number(i.unitPrice) || 0),
+      }))
+      order.subtotal = order.items.reduce((sum, i) => sum + i.lineTotal, 0)
+    }
+
+    const subtotal = Number(order.subtotal) || 0
+    const discount = Number(order.discount) || 0
+    const shipping = Number(order.shipping) || 0
+    const tax = Math.round((Math.max(0, subtotal - discount) * 0.14) * 100) / 100
+    order.tax = tax
+    order.total = Math.round((Math.max(0, subtotal - discount) + shipping + tax) * 100) / 100
+    order.updatedAt = new Date().toISOString()
+    return order
+  }
+
+  function deleteOrder(orderId) {
+    const order = getById(orderId)
+    if (!order) return false
+    if (!['cancelled', 'pending'].includes(order.status)) return false
+    const before = orders.value.length
+    orders.value = orders.value.filter((o) => o.id !== orderId)
+    return orders.value.length < before
+  }
+
   return {
     orders,
     byCustomer,
@@ -127,5 +181,7 @@ export const useOrdersStore = defineStore('orders', () => {
     placeOrder,
     reorder,
     updateStatus,
+    updateOrder,
+    deleteOrder,
   }
 })

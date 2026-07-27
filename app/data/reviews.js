@@ -11,6 +11,7 @@ export const reviews = [
     },
     verified: true,
     helpful: 24,
+    status: 'approved',
     createdAt: '2026-05-18T10:00:00Z',
   },
   {
@@ -25,6 +26,7 @@ export const reviews = [
     },
     verified: true,
     helpful: 11,
+    status: 'approved',
     createdAt: '2026-06-02T14:20:00Z',
   },
   {
@@ -39,6 +41,7 @@ export const reviews = [
     },
     verified: true,
     helpful: 31,
+    status: 'approved',
     createdAt: '2026-06-20T09:10:00Z',
   },
   {
@@ -53,6 +56,7 @@ export const reviews = [
     },
     verified: false,
     helpful: 18,
+    status: 'approved',
     createdAt: '2026-04-11T16:45:00Z',
   },
   {
@@ -67,6 +71,7 @@ export const reviews = [
     },
     verified: true,
     helpful: 7,
+    status: 'approved',
     createdAt: '2026-07-01T11:00:00Z',
   },
   {
@@ -81,7 +86,38 @@ export const reviews = [
     },
     verified: true,
     helpful: 9,
+    status: 'approved',
     createdAt: '2026-05-28T08:30:00Z',
+  },
+  {
+    id: 'rev-1007',
+    productId: 'prod-wireless-headset',
+    author: 'Guest Shopper',
+    rating: 2,
+    title: { en: 'Too expensive', ar: 'غالي جداً' },
+    body: {
+      en: 'Awaiting moderation — sounds tinny at high volume.',
+      ar: 'بانتظار المراجعة — الصوت رفيع عند رفع الصوت.',
+    },
+    verified: false,
+    helpful: 0,
+    status: 'pending',
+    createdAt: '2026-07-26T18:00:00Z',
+  },
+  {
+    id: 'rev-1008',
+    productId: 'prod-shipping-boxes',
+    author: 'Demo Buyer',
+    rating: 5,
+    title: { en: 'Perfect for courier runs', ar: 'مثالي لشحنات الكوريير' },
+    body: {
+      en: 'Pending approval sample review for admin moderation demo.',
+      ar: 'مراجعة عينة بانتظار الموافقة لعرض إدارة المراجعات.',
+    },
+    verified: false,
+    helpful: 0,
+    status: 'pending',
+    createdAt: '2026-07-27T09:30:00Z',
   },
 ]
 

@@ -22,7 +22,8 @@
             <th>{{ t('admin.customers') }}</th>
             <th>Channel</th>
             <th>{{ t('cart.total') }}</th>
-            <th>{{ t('b2b.rfqStatus') }}</th>
+            <th>Status</th>
+            <th>Payment</th>
             <th />
           </tr>
         </thead>
@@ -39,7 +40,7 @@
             <td>
               <v-chip size="small" variant="tonal" class="text-none">{{ order.channel }}</v-chip>
             </td>
-            <td>{{ formatMoney(order.total, order.currency || 'EGP', locale) }}</td>
+            <td>{{ format(order.total) }}</td>
             <td>
               <v-select
                 :model-value="order.status"
@@ -51,29 +52,126 @@
                 @update:model-value="(v) => onStatus(order.id, v)"
               />
             </td>
-            <td class="text-end">
-              <v-chip size="small" variant="text" class="text-none">{{ order.paymentStatus }}</v-chip>
+            <td>
+              <v-chip size="small" variant="tonal" class="text-none">{{ order.paymentStatus }}</v-chip>
+            </td>
+            <td class="text-end text-nowrap">
+              <v-btn size="small" variant="text" class="text-none" @click="openEdit(order)">
+                {{ t('common.edit') }}
+              </v-btn>
+              <v-btn
+                size="small"
+                variant="text"
+                color="error"
+                class="text-none"
+                :disabled="!['cancelled', 'pending'].includes(order.status)"
+                @click="onDelete(order.id)"
+              >
+                {{ t('common.delete') }}
+              </v-btn>
             </td>
           </tr>
         </tbody>
       </v-table>
       <p v-if="!filtered.length" class="text-body-2 text-medium-emphasis mb-0 pa-4">{{ t('common.empty') }}</p>
     </v-card>
+
+    <v-dialog v-model="dialog" max-width="720">
+      <v-card v-if="selected" class="pa-4">
+        <h3 class="text-h6 font-weight-bold mb-1">{{ selected.number }}</h3>
+        <p class="text-body-2 text-medium-emphasis mb-4">{{ t('common.edit') }} · {{ t('admin.orders') }}</p>
+
+        <v-row dense>
+          <v-col cols="12" md="6">
+            <v-text-field v-model="form.customerName" :label="t('admin.customers')" variant="outlined" hide-details="auto" class="mb-3" />
+          </v-col>
+          <v-col cols="12" md="6">
+            <v-text-field v-model="form.customerEmail" :label="t('auth.email')" variant="outlined" hide-details="auto" class="mb-3" />
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-select v-model="form.status" :items="statusOptions" label="Status" variant="outlined" hide-details="auto" class="mb-3" />
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-select
+              v-model="form.paymentStatus"
+              :items="['pending', 'paid', 'refunded', 'failed']"
+              label="Payment"
+              variant="outlined"
+              hide-details="auto"
+              class="mb-3"
+            />
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-text-field v-model.number="form.shipping" type="number" :label="t('cart.shipping')" variant="outlined" hide-details="auto" class="mb-3" />
+          </v-col>
+          <v-col cols="12" md="6">
+            <v-text-field v-model="form.line1" label="Address" variant="outlined" hide-details="auto" class="mb-3" />
+          </v-col>
+          <v-col cols="12" md="6">
+            <v-text-field v-model="form.city" label="City" variant="outlined" hide-details="auto" class="mb-3" />
+          </v-col>
+          <v-col cols="12">
+            <v-textarea v-model="form.notes" label="Notes" variant="outlined" rows="2" hide-details="auto" class="mb-3" />
+          </v-col>
+        </v-row>
+
+        <h4 class="text-subtitle-1 font-weight-bold mb-2">{{ t('cart.items') || t('common.items') }}</h4>
+        <v-table density="compact" class="mb-4">
+          <thead>
+            <tr>
+              <th>{{ t('admin.products') }}</th>
+              <th>Qty</th>
+              <th>Unit</th>
+              <th>{{ t('cart.total') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(line, idx) in form.items" :key="line.productId + idx">
+              <td>{{ line.name?.[locale] || line.name?.en || line.sku }}</td>
+              <td style="max-width: 90px">
+                <v-text-field v-model.number="line.qty" type="number" density="compact" variant="outlined" hide-details />
+              </td>
+              <td style="max-width: 110px">
+                <v-text-field v-model.number="line.unitPrice" type="number" density="compact" variant="outlined" hide-details />
+              </td>
+              <td>{{ format(line.qty * line.unitPrice) }}</td>
+            </tr>
+          </tbody>
+        </v-table>
+
+        <div class="d-flex justify-end ga-2">
+          <v-btn variant="tonal" class="text-none" @click="dialog = false">{{ t('common.cancel') }}</v-btn>
+          <v-btn color="primary" class="text-none" @click="onSave">{{ t('common.save') }}</v-btn>
+        </div>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
 <script setup>
-import { formatMoney } from '~/utils/formatMoney'
-
 definePageMeta({
   layout: 'admin',
   middleware: ['admin'],
 })
 
 const { t, locale } = useAppLocale()
+const { format } = useMoney()
 const ordersStore = useOrdersStore()
 const { show } = useSnackbar()
 const channel = ref('all')
+const dialog = ref(false)
+const selected = ref(null)
+const form = reactive({
+  customerName: '',
+  customerEmail: '',
+  status: 'pending',
+  paymentStatus: 'pending',
+  shipping: 0,
+  line1: '',
+  city: '',
+  notes: '',
+  items: [],
+})
 
 const statusOptions = ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
 const orders = computed(() => ordersStore.orders || [])
@@ -99,5 +197,40 @@ function formatDate(value) {
 function onStatus(id, status) {
   ordersStore.updateStatus(id, status)
   show(t('common.save'))
+}
+
+function openEdit(order) {
+  selected.value = order
+  form.customerName = order.customerName || ''
+  form.customerEmail = order.customerEmail || ''
+  form.status = order.status || 'pending'
+  form.paymentStatus = order.paymentStatus || 'pending'
+  form.shipping = order.shipping || 0
+  form.line1 = order.shippingAddress?.line1 || ''
+  form.city = order.shippingAddress?.city || ''
+  form.notes = order.notes || ''
+  form.items = (order.items || []).map((i) => ({ ...i }))
+  dialog.value = true
+}
+
+function onSave() {
+  if (!selected.value) return
+  ordersStore.updateOrder(selected.value.id, {
+    customerName: form.customerName,
+    customerEmail: form.customerEmail,
+    status: form.status,
+    paymentStatus: form.paymentStatus,
+    shipping: form.shipping,
+    notes: form.notes,
+    shippingAddress: { line1: form.line1, city: form.city, country: 'EG' },
+    items: form.items,
+  })
+  dialog.value = false
+  show(t('common.save'))
+}
+
+function onDelete(id) {
+  const ok = ordersStore.deleteOrder(id)
+  show(ok ? t('common.delete') : t('common.empty'), ok ? 'success' : 'warning')
 }
 </script>

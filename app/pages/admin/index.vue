@@ -45,6 +45,9 @@
             <v-btn class="text-none" variant="tonal" to="/admin/inventory" size="small">
               {{ t('admin.inventory') }}
             </v-btn>
+            <v-btn class="text-none" variant="tonal" to="/admin/rfq" size="small">
+              {{ t('b2b.rfq') }}
+            </v-btn>
           </div>
         </v-card>
       </v-col>

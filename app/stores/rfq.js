@@ -97,6 +97,15 @@ export const useRfqStore = defineStore('rfq', () => {
     return { ok: true, rfq }
   }
 
+  function deleteRfq(id) {
+    const rfq = getById(id)
+    if (!rfq) return false
+    if (!['pending', 'rejected', 'cancelled'].includes(rfq.status)) return false
+    const before = items.value.length
+    items.value = items.value.filter((r) => r.id !== id)
+    return items.value.length < before
+  }
+
   return {
     items,
     byCustomer,
@@ -106,5 +115,6 @@ export const useRfqStore = defineStore('rfq', () => {
     create,
     updateStatus,
     setQuotedPrices,
+    deleteRfq,
   }
 })
