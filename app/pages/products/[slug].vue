@@ -28,6 +28,21 @@
             <p class="text-caption text-medium-emphasis mb-1">{{ brandName }}</p>
             <h1 class="text-h4 font-weight-bold mb-2">{{ localizedName }}</h1>
 
+            <div class="d-flex align-center flex-wrap ga-2 mb-4">
+              <v-rating
+                :model-value="product.rating || reviewsAverage"
+                readonly
+                density="compact"
+                size="small"
+                color="warning"
+                half-increments
+              />
+              <span class="text-body-2 text-medium-emphasis">
+                {{ product.rating || reviewsAverage }}
+                ({{ product.reviewCount || reviewsCount }} {{ t('product.reviews') }})
+              </span>
+            </div>
+
             <div class="d-flex flex-wrap ga-2 mb-4">
               <v-chip size="small" variant="tonal" class="text-none">
                 {{ t('product.sku') }}: {{ product.sku }}
@@ -168,6 +183,8 @@
           </p>
         </v-card>
 
+        <ProductReviews :product-id="product.id" />
+
         <section v-if="relatedProducts.length" class="mt-10">
           <h2 class="text-h5 font-weight-bold mb-4">{{ t('product.related') }}</h2>
           <v-row>
@@ -189,12 +206,12 @@
 </template>
 
 <script setup>
-import { formatMoney } from '~/utils/formatMoney'
 import { resolveUnitPrice } from '~/stores/cart'
 
 definePageMeta({ layout: 'storefront' })
 
 const { t, locale } = useAppLocale()
+const { format } = useMoney()
 const route = useRoute()
 const router = useRouter()
 const catalog = useCatalogStore()
@@ -202,11 +219,19 @@ const auth = useAuthStore()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const compare = useCompareStore()
+const reviewsStore = useReviewsStore()
 const { show } = useSnackbar()
 
 const qty = ref(1)
 
 const product = computed(() => catalog.getBySlug(route.params.slug))
+
+const reviewsAverage = computed(() =>
+  product.value ? reviewsStore.averageFor(product.value.id) : 0,
+)
+const reviewsCount = computed(() =>
+  product.value ? reviewsStore.byProduct(product.value.id).length : 0,
+)
 
 const localizedName = computed(
   () => product.value?.name?.[locale.value] || product.value?.name?.en,
@@ -237,7 +262,7 @@ const relatedProducts = computed(() => {
 })
 
 function formatPrice(amount) {
-  return formatMoney(amount, 'USD', locale.value)
+  return format(amount)
 }
 
 function addToCart() {

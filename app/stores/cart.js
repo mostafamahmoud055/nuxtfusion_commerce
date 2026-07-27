@@ -1,7 +1,10 @@
 import { defineStore } from 'pinia'
 import { useAuthStore } from '~/stores/auth'
 import { useCatalogStore } from '~/stores/catalog'
+import { useAdminStore } from '~/stores/admin'
+import { useLoyaltyStore } from '~/stores/loyalty'
 import { getDiscountByCode } from '~/data/pricing'
+import { calculateRuleDiscount, evaluateCoupon } from '~/utils/discountEngine'
 
 const TAX_RATE = 0.14
 const DEFAULT_SHIPPING = 50
@@ -42,6 +45,8 @@ export const useCartStore = defineStore('cart', () => {
 
   const catalog = () => useCatalogStore()
   const auth = () => useAuthStore()
+  const admin = () => useAdminStore()
+  const loyalty = () => useLoyaltyStore()
 
   const lineItems = computed(() => {
     return items.value.map((item) => {
@@ -60,29 +65,30 @@ export const useCartStore = defineStore('cart', () => {
     lineItems.value.reduce((sum, item) => sum + item.lineTotal, 0),
   )
 
-  const discount = computed(() => {
-    if (!appliedDiscount.value) return 0
-
-    const rule = appliedDiscount.value
-    const base = subtotal.value
-
-    if (rule.type === 'percent') {
-      return Math.round(base * (Number(rule.value) / 100) * 100) / 100
+  const discountBreakdown = computed(() => {
+    if (!appliedDiscount.value) {
+      return { amount: 0, freeShipping: false }
     }
-    if (rule.type === 'fixed') {
-      return Math.min(base, Number(rule.value) || 0)
-    }
-    if (rule.type === 'shipping') {
-      return 0
-    }
-    return 0
+    return calculateRuleDiscount(appliedDiscount.value, lineItems.value, subtotal.value)
   })
+
+  const couponDiscount = computed(() => discountBreakdown.value.amount || 0)
+
+  const loyaltyDiscount = computed(() => {
+    const value = loyalty().activeRedeemValue || 0
+    return Math.min(value, Math.max(0, subtotal.value - couponDiscount.value))
+  })
+
+  const discount = computed(() =>
+    Math.round((couponDiscount.value + loyaltyDiscount.value) * 100) / 100,
+  )
 
   const taxableAmount = computed(() => Math.max(0, subtotal.value - discount.value))
 
   const tax = computed(() => Math.round(taxableAmount.value * TAX_RATE * 100) / 100)
 
   const shipping = computed(() => {
+    if (discountBreakdown.value.freeShipping) return 0
     if (appliedDiscount.value?.type === 'shipping') return 0
     if (subtotal.value >= FREE_SHIPPING_THRESHOLD) return 0
     if (subtotal.value <= 0) return 0
@@ -96,6 +102,69 @@ export const useCartStore = defineStore('cart', () => {
   const itemCount = computed(() =>
     items.value.reduce((sum, item) => sum + item.qty, 0),
   )
+
+  const wholesaleProfile = computed(() => {
+    const user = auth().user
+    if (!user || user.role !== 'wholesale') return null
+    const customer = admin().getCustomerById?.(user.id)
+    return {
+      moq: Number(customer?.moq ?? user.moq ?? 10),
+      minOrderAmount: Number(customer?.minOrderAmount ?? user.minOrderAmount ?? 5000),
+      paymentTerms: customer?.paymentTerms || user.paymentTerms || 'Net 30',
+    }
+  })
+
+  const orderConstraints = computed(() => {
+    const issues = []
+    const profile = wholesaleProfile.value
+
+    if (profile && items.value.length) {
+      if (itemCount.value < profile.moq) {
+        issues.push({
+          code: 'moq',
+          messageKey: 'cart.moqError',
+          required: profile.moq,
+          current: itemCount.value,
+        })
+      }
+      if (subtotal.value < profile.minOrderAmount) {
+        issues.push({
+          code: 'min_order',
+          messageKey: 'cart.minOrderError',
+          required: profile.minOrderAmount,
+          current: subtotal.value,
+        })
+      }
+    }
+
+    // Per-line wholesale tier MOQ hint: first tier minQty when qty below it
+    if (auth().isWholesale) {
+      lineItems.value.forEach((line) => {
+        const firstTier = Array.isArray(line.product?.tierPricing)
+          ? [...line.product.tierPricing].sort((a, b) => a.minQty - b.minQty)
+          : []
+        const minTier = firstTier[0]?.minQty
+        if (minTier && line.qty < minTier) {
+          issues.push({
+            code: 'line_moq',
+            productId: line.productId,
+            messageKey: 'cart.lineMoqHint',
+            required: minTier,
+            current: line.qty,
+            productName: line.product?.name,
+          })
+        }
+      })
+    }
+
+    return {
+      ok: !issues.some((i) => i.code === 'moq' || i.code === 'min_order'),
+      issues,
+      profile,
+    }
+  })
+
+  const canCheckout = computed(() => items.value.length > 0 && orderConstraints.value.ok)
 
   function refreshUnitPrices() {
     items.value = items.value.map((item) => {
@@ -145,15 +214,21 @@ export const useCartStore = defineStore('cart', () => {
     const product = catalog().getById(productId)
     item.qty = quantity
     item.unitPrice = resolveUnitPrice(product, quantity, auth())
+
+    // Re-validate coupon after qty changes
+    if (couponCode.value) {
+      applyCoupon(couponCode.value, { silent: true })
+    }
   }
 
   function clear() {
     items.value = []
     couponCode.value = ''
     appliedDiscount.value = null
+    loyalty().setRedeemEnabled(false)
   }
 
-  function applyCoupon(code) {
+  function applyCoupon(code, { silent = false } = {}) {
     const normalized = String(code || '').trim().toUpperCase()
     couponCode.value = normalized
 
@@ -162,37 +237,39 @@ export const useCartStore = defineStore('cart', () => {
       return { ok: false, message: 'Enter a coupon code' }
     }
 
-    // Built-in mock: SAVE10 = 10%
-    if (normalized === 'SAVE10') {
-      appliedDiscount.value = {
-        id: 'disc-save10',
-        code: 'SAVE10',
-        type: 'percent',
-        value: 10,
-        name: { en: 'Save 10%', ar: 'وفر 10٪' },
-      }
-      return { ok: true, message: 'Coupon SAVE10 applied' }
-    }
-
     const rule = getDiscountByCode(normalized)
-    if (!rule || !rule.active) {
+    const channel = auth().isWholesale ? 'wholesale' : 'retail'
+
+    if (!rule) {
+      // Keep legacy SAVE10 fallback if data somehow missing
+      if (normalized === 'SAVE10') {
+        appliedDiscount.value = {
+          id: 'disc-save10',
+          code: 'SAVE10',
+          type: 'percent',
+          value: 10,
+          channels: ['retail'],
+          active: true,
+          name: { en: 'Save 10%', ar: 'وفر 10٪' },
+          category: 'coupon',
+        }
+        return { ok: true, message: silent ? '' : 'Coupon SAVE10 applied' }
+      }
       appliedDiscount.value = null
       return { ok: false, message: 'Invalid or inactive coupon' }
     }
 
-    const channel = auth().isWholesale ? 'wholesale' : 'retail'
-    if (!rule.channels.includes(channel) && !auth().isAdmin) {
+    const evaluation = evaluateCoupon(rule, lineItems.value, subtotal.value, channel)
+    if (!evaluation.ok && !auth().isAdmin) {
       appliedDiscount.value = null
-      return { ok: false, message: 'Coupon not valid for your account type' }
-    }
-
-    if (rule.minSubtotal && subtotal.value < rule.minSubtotal) {
-      appliedDiscount.value = null
-      return { ok: false, message: `Minimum subtotal is ${rule.minSubtotal}` }
+      return evaluation
     }
 
     appliedDiscount.value = { ...rule }
-    return { ok: true, message: `Coupon ${rule.code} applied` }
+    return {
+      ok: true,
+      message: silent ? '' : evaluation.message || `Coupon ${rule.code} applied`,
+    }
   }
 
   function removeCoupon() {
@@ -207,10 +284,15 @@ export const useCartStore = defineStore('cart', () => {
     lineItems,
     subtotal,
     discount,
+    couponDiscount,
+    loyaltyDiscount,
     tax,
     shipping,
     total,
     itemCount,
+    orderConstraints,
+    canCheckout,
+    wholesaleProfile,
     addItem,
     removeItem,
     updateQty,

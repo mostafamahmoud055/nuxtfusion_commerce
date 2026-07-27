@@ -10,6 +10,11 @@ export const portalNav = [
     to: '/account/orders',
   },
   {
+    titleKey: 'loyalty.title',
+    icon: 'mdi-star-circle-outline',
+    to: '/account/loyalty',
+  },
+  {
     titleKey: 'nav.wishlist',
     icon: 'mdi-heart-outline',
     to: '/wishlist',

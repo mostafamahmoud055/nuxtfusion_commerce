@@ -246,6 +246,54 @@ body {
   pointer-events: none;
 }
 
+/* Center rail nav icons (custom prepend slot breaks Vuetify default centering) */
+.app-layout.is-rail .sidebar-container {
+  padding-inline: 8px;
+}
+
+.app-layout.is-rail .v-list.nav,
+.app-layout.is-rail .v-list {
+  padding-inline: 0 !important;
+  align-items: center;
+}
+
+.app-layout.is-rail .nav-item.v-list-item {
+  display: flex !important;
+  grid-template-columns: none !important;
+  grid-template-areas: none !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding-inline: 0 !important;
+  padding-block: 4px !important;
+  min-height: 48px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.app-layout.is-rail .nav-item .v-list-item__prepend {
+  display: flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-layout.is-rail .nav-item .v-list-item__prepend > .v-list-item__spacer {
+  display: none !important;
+}
+
+.app-layout.is-rail .nav-item .nav-icon-wrapper {
+  margin: 0 !important;
+}
+
+.app-layout.is-rail .nav-item .v-list-item__content,
+.app-layout.is-rail .nav-item .v-list-item-title,
+.app-layout.is-rail .nav-item .v-list-item__append {
+  display: none !important;
+}
+
 @media (max-width: 600px) {
   .app-controls-fab {
     top: 12px;

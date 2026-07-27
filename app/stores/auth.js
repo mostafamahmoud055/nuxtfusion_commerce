@@ -19,6 +19,18 @@ const DEMO_USERS = {
     company: 'Nile Office Supplies',
     creditLimit: 150000,
     availableCredit: 112450,
+    moq: 10,
+    minOrderAmount: 5000,
+    paymentTerms: 'Net 30',
+  },
+  seller: {
+    id: 'seller-1',
+    name: 'Mariam Seller',
+    email: 'seller@nextfusion.com',
+    role: 'seller',
+    company: 'Mariam Marketplace Store',
+    creditLimit: 0,
+    availableCredit: 0,
   },
   admin: {
     id: 'cust-admin-1',
@@ -32,12 +44,13 @@ const DEMO_USERS = {
 }
 
 function resolveRoleFromEmail(email, roleHint) {
-  if (roleHint && ['guest', 'retail', 'wholesale', 'admin'].includes(roleHint)) {
+  if (roleHint && ['guest', 'retail', 'wholesale', 'seller', 'admin'].includes(roleHint)) {
     return roleHint
   }
 
   const value = String(email || '').toLowerCase()
   if (value.includes('admin')) return 'admin'
+  if (value.includes('seller')) return 'seller'
   if (value.includes('wholesale') || value.includes('b2b')) return 'wholesale'
   return 'retail'
 }
@@ -49,6 +62,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isWholesale = computed(() => user.value?.role === 'wholesale')
   const isAdmin = computed(() => user.value?.role === 'admin')
   const isRetail = computed(() => user.value?.role === 'retail')
+  const isSeller = computed(() => user.value?.role === 'seller')
   const role = computed(() => user.value?.role ?? 'guest')
 
   function login(email, _password, roleHint) {
@@ -127,6 +141,7 @@ export const useAuthStore = defineStore('auth', () => {
     isWholesale,
     isAdmin,
     isRetail,
+    isSeller,
     role,
     login,
     logout,

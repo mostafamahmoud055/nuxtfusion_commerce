@@ -12,7 +12,18 @@
         </template>
       </v-alert>
 
-      <v-row v-else>
+      <template v-else>
+        <v-alert
+          v-for="issue in blockingIssues"
+          :key="issue.code"
+          type="warning"
+          variant="tonal"
+          class="mb-4"
+        >
+          {{ constraintMessage(issue) }}
+        </v-alert>
+
+      <v-row>
         <v-col cols="12" md="8">
           <v-card class="dashboard-card" elevation="0" border>
             <v-stepper
@@ -239,6 +250,7 @@
                         size="large"
                         rounded="pill"
                         :loading="placing"
+                        :disabled="!cart.canCheckout"
                         @click="placeOrder"
                       >
                         {{ t('checkout.placeOrder') }}
@@ -278,16 +290,16 @@
           </v-card>
         </v-col>
       </v-row>
+      </template>
     </v-container>
   </div>
 </template>
 
 <script setup>
-import { formatMoney } from '~/utils/formatMoney'
-
 definePageMeta({ layout: 'storefront' })
 
 const { t, locale } = useAppLocale()
+const { format } = useMoney()
 const auth = useAuthStore()
 const cart = useCartStore()
 const orders = useOrdersStore()
@@ -308,6 +320,10 @@ const address = reactive({
   country: 'EG',
   postalCode: '',
 })
+
+const blockingIssues = computed(() =>
+  cart.orderConstraints.issues.filter((i) => i.code === 'moq' || i.code === 'min_order'),
+)
 
 const addressValid = computed(() =>
   Boolean(
@@ -335,7 +351,20 @@ function productName(product) {
 }
 
 function formatPrice(amount) {
-  return formatMoney(amount, 'USD', locale.value)
+  return format(amount)
+}
+
+function constraintMessage(issue) {
+  if (issue.code === 'moq') {
+    return t('cart.moqError', { required: issue.required, current: issue.current })
+  }
+  if (issue.code === 'min_order') {
+    return t('cart.minOrderError', {
+      required: format(issue.required),
+      current: format(issue.current),
+    })
+  }
+  return ''
 }
 
 async function placeOrder() {
@@ -358,6 +387,10 @@ async function placeOrder() {
     if (!result.ok) {
       show(result.message || t('cart.empty'), 'error')
       return
+    }
+
+    if (result.earnedPoints) {
+      show(t('loyalty.earned', { points: result.earnedPoints }), 'success')
     }
 
     await router.push({

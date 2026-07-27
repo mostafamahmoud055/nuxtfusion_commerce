@@ -82,13 +82,12 @@
 </template>
 
 <script setup>
-import { formatMoney } from '~/utils/formatMoney'
-
 const props = defineProps({
   product: { type: Object, required: true },
 })
 
 const { t, locale } = useAppLocale()
+const { format } = useMoney()
 const auth = useAuthStore()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
@@ -108,7 +107,7 @@ const displayPrice = computed(() => {
 })
 
 function formatPrice(amount) {
-  return formatMoney(amount, 'USD', locale.value)
+  return format(amount)
 }
 
 function addToCart() {

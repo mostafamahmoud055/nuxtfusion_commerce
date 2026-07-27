@@ -20,6 +20,11 @@ export const adminNav = [
     to: '/admin/customers',
   },
   {
+    titleKey: 'admin.wholesaleManagement',
+    icon: 'mdi-domain',
+    to: '/admin/wholesale',
+  },
+  {
     titleKey: 'admin.pricing',
     icon: 'mdi-currency-usd',
     to: '/admin/pricing',
@@ -28,6 +33,26 @@ export const adminNav = [
     titleKey: 'admin.promotions',
     icon: 'mdi-ticket-percent-outline',
     to: '/admin/promotions',
+  },
+  {
+    titleKey: 'admin.inventory',
+    icon: 'mdi-warehouse',
+    to: '/admin/inventory',
+  },
+  {
+    titleKey: 'admin.payment',
+    icon: 'mdi-credit-card-outline',
+    to: '/admin/payments',
+  },
+  {
+    titleKey: 'admin.shipping',
+    icon: 'mdi-truck-delivery-outline',
+    to: '/admin/shipping',
+  },
+  {
+    titleKey: 'admin.reports',
+    icon: 'mdi-chart-box-outline',
+    to: '/admin/reports',
   },
   {
     titleKey: 'admin.settings',

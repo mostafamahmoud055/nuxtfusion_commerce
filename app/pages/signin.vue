@@ -91,6 +91,14 @@
             <v-btn
               variant="outlined"
               class="auth-social-btn text-none"
+              prepend-icon="mdi-storefront-outline"
+              @click="onDemo('seller')"
+            >
+              {{ t('buttons.demoSeller') }}
+            </v-btn>
+            <v-btn
+              variant="outlined"
+              class="auth-social-btn text-none"
               prepend-icon="mdi-shield-account-outline"
               @click="onDemo('admin')"
             >
@@ -126,6 +134,7 @@ const form = reactive({
 function redirectForRole(role) {
   if (role === 'admin') return navigateTo('/admin')
   if (role === 'wholesale') return navigateTo('/b2b')
+  if (role === 'seller') return navigateTo('/seller')
   return navigateTo('/account')
 }
 

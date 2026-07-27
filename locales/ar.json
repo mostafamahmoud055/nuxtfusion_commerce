@@ -48,6 +48,7 @@
     "logout": "تسجيل الخروج",
     "demoRetail": "تجربة التجزئة",
     "demoWholesale": "تجربة الجملة",
+    "demoSeller": "تجربة البائع",
     "demoAdmin": "تجربة الإدارة"
   },
   "nav": {
@@ -62,9 +63,13 @@
     "orders": "الطلبات",
     "b2b": "أعمال للشركات",
     "admin": "الإدارة",
+    "seller": "البائع",
     "about": "من نحن",
     "contact": "اتصل بنا",
     "faq": "الأسئلة الشائعة",
+    "blog": "المدونة",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
     "flashSales": "عروض سريعة",
     "newArrivals": "وصل حديثاً",
     "bestSellers": "الأكثر مبيعاً"
@@ -134,7 +139,13 @@
     "addWishlist": "أضف إلى قائمة الأمنيات",
     "compare": "مقارنة",
     "share": "مشاركة",
-    "customerPrice": "سعرك"
+    "customerPrice": "سعرك",
+    "writeReview": "اكتب تقييماً",
+    "reviewTitle": "عنوان التقييم",
+    "reviewBody": "تقييمك",
+    "verifiedPurchase": "شراء موثّق",
+    "helpful": "مفيد",
+    "questions": "أسئلة وأجوبة"
   },
   "cart": {
     "title": "سلة التسوق",
@@ -153,7 +164,11 @@
     "updateQty": "تحديث الكمية",
     "remove": "إزالة",
     "checkout": "المتابعة لإتمام الشراء",
-    "estimateShipping": "تقدير تكلفة الشحن"
+    "estimateShipping": "تقدير تكلفة الشحن",
+    "tryCoupons": "جرّب كوبونات تجريبية",
+    "moqError": "لم يتحقق الحد الأدنى لكمية الجملة: المطلوب {required} (الحالي {current}).",
+    "minOrderError": "الحد الأدنى لقيمة طلب الجملة هو {required} (الحالي {current}).",
+    "lineMoqHint": "{product}: أضف على الأقل {required} وحدة لتفعيل أسعار الكمية."
   },
   "checkout": {
     "title": "إتمام الشراء",
@@ -206,6 +221,22 @@
     "returns": "المرتجعات",
     "support": "الدعم",
     "welcome": "مرحباً"
+  },
+  "loyalty": {
+    "title": "الولاء والمكافآت",
+    "subtitle": "اكسب نقاطاً مع كل طلب واستبدلها عند الدفع.",
+    "balance": "رصيد النقاط",
+    "redeemable": "القيمة القابلة للاستبدال",
+    "earnRate": "كيف يعمل",
+    "earnRateValue": "نقطة واحدة لكل 10 ج.م",
+    "redeemRateValue": "100 نقطة = 10 ج.م",
+    "history": "سجل النقاط",
+    "type": "النوع",
+    "points": "النقاط",
+    "note": "ملاحظة",
+    "redeem": "استبدال النقاط",
+    "pointsDiscount": "خصم الولاء",
+    "earned": "لقد ربحت {points} نقطة ولاء!"
   },
   "b2b": {
     "title": "بوابة الأعمال للشركات",
@@ -264,11 +295,37 @@
     "pricing": "التسعير",
     "priceLists": "قوائم الأسعار",
     "pricingRules": "قواعد التسعير",
+    "wholesaleManagement": "إدارة الجملة",
+    "pendingApprovals": "الموافقات المعلّقة",
+    "orderApprovals": "موافقات الطلبات",
+    "contracts": "العقود",
     "settings": "الإعدادات",
     "stores": "المتاجر",
     "languages": "اللغات",
     "currencies": "العملات",
-    "taxes": "الضرائب"
+    "taxes": "الضرائب",
+    "lowStock": "مخزون منخفض",
+    "warehouses": "المستودعات",
+    "stockAdjustment": "تعديل المخزون",
+    "stockTransfer": "تحويل",
+    "inventoryHistory": "سجل المخزون",
+    "payment": "المدفوعات",
+    "paymentGateways": "بوابات الدفع",
+    "transactions": "المعاملات",
+    "refunds": "المرتجعات",
+    "captured": "محصّل",
+    "paymentLogs": "سجلات الدفع",
+    "shipping": "الشحن",
+    "shippingMethods": "طرق الشحن",
+    "shippingZones": "مناطق الشحن",
+    "shippingRates": "الأسعار",
+    "shippingCompanies": "شركات الشحن",
+    "reports": "التقارير",
+    "salesReports": "المبيعات",
+    "productReports": "المنتجات",
+    "inventoryReports": "المخزون",
+    "customerReports": "العملاء",
+    "averageOrderValue": "متوسط قيمة الطلب"
   },
   "pricing": {
     "retail": "تجزئة",
@@ -285,6 +342,20 @@
     "timeBased": "حسب الوقت",
     "regional": "إقليمي",
     "currency": "العملة"
+  },
+  "discount": {
+    "engine": "محرك الخصومات",
+    "product": "خصم المنتج",
+    "category": "خصم الفئة",
+    "brand": "خصم العلامة",
+    "customer": "خصم العميل",
+    "customerGroup": "خصم مجموعة العملاء",
+    "invoice": "خصم الفاتورة",
+    "quantity": "خصم الكمية",
+    "seasonal": "موسمي",
+    "bxgy": "اشترِ X واحصل على Y",
+    "bundle": "باقة",
+    "freeShipping": "شحن مجاني"
   },
   "auth": {
     "signInTitle": "تسجيل الدخول",
@@ -312,6 +383,38 @@
     "contactTitle": "اتصل بنا",
     "contactBody": "هل لديك سؤال حول طلب أو شراكة أو حساب جملة؟ تواصل معنا وسيعود إليك فريقنا قريباً.",
     "faqTitle": "الأسئلة الشائعة",
-    "faqBody": "اعثر على إجابات حول الشحن والمرتجعات وحسابات الجملة والتسعير وتتبع الطلبات. إذا احتجت مساعدة إضافية، تواصل مع فريق الدعم."
+    "faqBody": "اعثر على إجابات حول الشحن والمرتجعات وحسابات الجملة والتسعير وتتبع الطلبات. إذا احتجت مساعدة إضافية، تواصل مع فريق الدعم.",
+    "blogTitle": "المدونة",
+    "blogSubtitle": "رؤى حول التجزئة والجملة وأسواق البائعين المتعددين.",
+    "privacyTitle": "سياسة الخصوصية",
+    "privacyIntro": "نحترم خصوصيتك ونجمع فقط المعلومات اللازمة لتشغيل NextFusion Commerce بأمان.",
+    "privacyDataTitle": "البيانات التي نجمعها",
+    "privacyDataBody": "تفاصيل الحساب وسجل الطلبات ومعلومات الجهاز ومحادثات الدعم المستخدمة لإتمام المشتريات وتحسين الخدمة.",
+    "privacyUseTitle": "كيف نستخدم البيانات",
+    "privacyUseBody": "نعالج البيانات للمصادقة وإتمام الدفع ومنع الاحتيال وإرسال الإشعارات المعاملاتية.",
+    "privacyRightsTitle": "حقوقك",
+    "privacyRightsBody": "يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها عبر الدعم، مع مراعاة متطلبات الاحتفاظ القانونية.",
+    "termsTitle": "الشروط والأحكام",
+    "termsIntro": "باستخدام NextFusion Commerce فإنك توافق على هذه الشروط للتسوق وحسابات الجملة والبيع في السوق.",
+    "termsAccountsTitle": "الحسابات",
+    "termsAccountsBody": "أنت مسؤول عن حماية بيانات الدخول وعن النشاط تحت حسابك بما في ذلك أدوار الجملة والبائع.",
+    "termsOrdersTitle": "الطلبات والمدفوعات",
+    "termsOrdersBody": "الأسعار والضرائب والشحن الظاهرة عند الدفع تنطبق على الطلب. قد تشمل شروط الجملة الحد الأدنى للكمية وحدود الائتمان وسير الموافقات.",
+    "termsLiabilityTitle": "المسؤولية",
+    "termsLiabilityBody": "نوفر المنصة كما هي متاحة. ويظل البائعون مسؤولين عن دقة كتالوجهم والتنفيذ والأنظمة المعمول بها."
+  },
+  "seller": {
+    "title": "بوابة البائع",
+    "dashboard": "لوحة البائع",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+    "inventory": "المخزون",
+    "reports": "التقارير",
+    "withdrawals": "عمليات السحب",
+    "gmv": "حجم المبيعات",
+    "balance": "الرصيد المتاح",
+    "lowStock": "مخزون منخفض",
+    "topProducts": "أفضل المنتجات",
+    "requestPayout": "طلب سحب"
   }
 }

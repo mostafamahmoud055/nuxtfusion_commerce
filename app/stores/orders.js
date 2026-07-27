@@ -3,6 +3,7 @@ import { orders as ordersData } from '~/data/orders'
 import { useAuthStore } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
 import { useCatalogStore } from '~/stores/catalog'
+import { useLoyaltyStore } from '~/stores/loyalty'
 
 export const useOrdersStore = defineStore('orders', () => {
   const orders = ref(ordersData.map((o) => ({ ...o, items: o.items.map((i) => ({ ...i })) })))
@@ -25,9 +26,20 @@ export const useOrdersStore = defineStore('orders', () => {
     const cart = useCartStore()
     const auth = useAuthStore()
     const catalog = useCatalogStore()
+    const loyalty = useLoyaltyStore()
 
     if (!cart.items.length) {
       return { ok: false, message: 'Cart is empty' }
+    }
+
+    if (!cart.canCheckout) {
+      const issue = cart.orderConstraints.issues.find((i) => i.code === 'moq' || i.code === 'min_order')
+      return {
+        ok: false,
+        message: issue?.code === 'moq'
+          ? `Minimum order quantity is ${issue.required}`
+          : `Minimum order amount is ${issue?.required}`,
+      }
     }
 
     const channel = auth.isWholesale ? 'wholesale' : 'retail'
@@ -47,6 +59,8 @@ export const useOrdersStore = defineStore('orders', () => {
       }
     })
 
+    const loyaltyRedeemed = loyalty.consumeRedeemedPoints()
+
     const order = {
       id: `ord-${Date.now()}`,
       number: `${prefix}-${seq}`,
@@ -55,13 +69,14 @@ export const useOrdersStore = defineStore('orders', () => {
       customerEmail: auth.user?.email ?? '',
       company: auth.user?.company ?? null,
       channel,
-      status: 'pending',
+      status: channel === 'wholesale' ? 'pending' : 'pending',
       paymentStatus: paymentMethod === 'cod' || paymentMethod === 'net30' ? 'pending' : 'paid',
       paymentMethod,
       currency: 'EGP',
       items,
       subtotal: cart.subtotal,
       discount: cart.discount,
+      loyaltyRedeemed,
       tax: cart.tax,
       shipping: cart.shipping,
       total: cart.total,
@@ -78,7 +93,9 @@ export const useOrdersStore = defineStore('orders', () => {
     orders.value = [order, ...orders.value]
     cart.clear()
 
-    return { ok: true, order }
+    const earned = loyalty.earnFromOrder(order)
+
+    return { ok: true, order, earnedPoints: earned }
   }
 
   function reorder(orderId) {

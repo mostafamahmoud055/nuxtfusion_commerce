@@ -41,6 +41,7 @@
           <v-icon icon="mdi-magnify" />
         </v-btn>
         <LanguageToggle />
+        <CurrencyToggle />
         <ThemeToggle />
         <v-btn icon variant="text" to="/wishlist" :aria-label="t('nav.wishlist')">
           <v-badge
@@ -91,6 +92,12 @@
                 prepend-icon="mdi-shield-account-outline"
               />
               <v-list-item
+                v-if="auth.isSeller"
+                to="/seller"
+                :title="t('nav.seller')"
+                prepend-icon="mdi-storefront-outline"
+              />
+              <v-list-item
                 :title="t('buttons.logout')"
                 prepend-icon="mdi-logout"
                 @click="auth.logout()"
@@ -102,6 +109,7 @@
               <v-divider class="my-1" />
               <v-list-item :title="t('buttons.demoRetail')" @click="demoLogin('retail')" />
               <v-list-item :title="t('buttons.demoWholesale')" @click="demoLogin('wholesale')" />
+              <v-list-item :title="t('buttons.demoSeller')" @click="demoLogin('seller')" />
               <v-list-item :title="t('buttons.demoAdmin')" @click="demoLogin('admin')" />
             </template>
           </v-list>
@@ -154,6 +162,7 @@ const wishlistCount = computed(() => wishlist.ids.length)
 
 const accountHome = computed(() => {
   if (auth.isWholesale) return '/b2b'
+  if (auth.isSeller) return '/seller'
   if (auth.isAdmin) return '/admin'
   return '/account'
 })

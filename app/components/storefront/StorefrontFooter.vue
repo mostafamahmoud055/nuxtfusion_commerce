@@ -31,11 +31,20 @@
             <NuxtLink class="text-body-2 text-medium-emphasis text-decoration-none" to="/about">
               {{ t('nav.about') }}
             </NuxtLink>
+            <NuxtLink class="text-body-2 text-medium-emphasis text-decoration-none" to="/blog">
+              {{ t('nav.blog') }}
+            </NuxtLink>
             <NuxtLink class="text-body-2 text-medium-emphasis text-decoration-none" to="/contact">
               {{ t('nav.contact') }}
             </NuxtLink>
             <NuxtLink class="text-body-2 text-medium-emphasis text-decoration-none" to="/faq">
               {{ t('nav.faq') }}
+            </NuxtLink>
+            <NuxtLink class="text-body-2 text-medium-emphasis text-decoration-none" to="/privacy">
+              {{ t('nav.privacy') }}
+            </NuxtLink>
+            <NuxtLink class="text-body-2 text-medium-emphasis text-decoration-none" to="/terms">
+              {{ t('nav.terms') }}
             </NuxtLink>
           </div>
         </v-col>

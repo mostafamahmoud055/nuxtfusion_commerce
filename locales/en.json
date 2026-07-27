@@ -48,6 +48,7 @@
     "logout": "Log out",
     "demoRetail": "Demo retail",
     "demoWholesale": "Demo wholesale",
+    "demoSeller": "Demo seller",
     "demoAdmin": "Demo admin"
   },
   "nav": {
@@ -62,9 +63,13 @@
     "orders": "Orders",
     "b2b": "B2B",
     "admin": "Admin",
+    "seller": "Seller",
     "about": "About",
     "contact": "Contact",
     "faq": "FAQ",
+    "blog": "Blog",
+    "privacy": "Privacy",
+    "terms": "Terms",
     "flashSales": "Flash sales",
     "newArrivals": "New arrivals",
     "bestSellers": "Best sellers"
@@ -134,7 +139,13 @@
     "addWishlist": "Add to wishlist",
     "compare": "Compare",
     "share": "Share",
-    "customerPrice": "Your price"
+    "customerPrice": "Your price",
+    "writeReview": "Write a review",
+    "reviewTitle": "Review title",
+    "reviewBody": "Your review",
+    "verifiedPurchase": "Verified purchase",
+    "helpful": "Helpful",
+    "questions": "Questions & answers"
   },
   "cart": {
     "title": "Shopping cart",
@@ -153,7 +164,11 @@
     "updateQty": "Update quantity",
     "remove": "Remove",
     "checkout": "Proceed to checkout",
-    "estimateShipping": "Estimate shipping"
+    "estimateShipping": "Estimate shipping",
+    "tryCoupons": "Try demo coupons",
+    "moqError": "Wholesale MOQ not met: need {required} units (currently {current}).",
+    "minOrderError": "Minimum wholesale order is {required} (currently {current}).",
+    "lineMoqHint": "{product}: add at least {required} units to unlock volume pricing."
   },
   "checkout": {
     "title": "Checkout",
@@ -206,6 +221,22 @@
     "returns": "Returns",
     "support": "Support",
     "welcome": "Welcome"
+  },
+  "loyalty": {
+    "title": "Loyalty & rewards",
+    "subtitle": "Earn points on every order and redeem them at checkout.",
+    "balance": "Points balance",
+    "redeemable": "Redeemable value",
+    "earnRate": "How it works",
+    "earnRateValue": "Earn 1 point per 10 EGP spent",
+    "redeemRateValue": "Redeem 100 points = 10 EGP",
+    "history": "Points history",
+    "type": "Type",
+    "points": "Points",
+    "note": "Note",
+    "redeem": "Redeem points",
+    "pointsDiscount": "Loyalty discount",
+    "earned": "You earned {points} loyalty points!"
   },
   "b2b": {
     "title": "B2B portal",
@@ -264,11 +295,37 @@
     "pricing": "Pricing",
     "priceLists": "Price lists",
     "pricingRules": "Pricing rules",
+    "wholesaleManagement": "Wholesale management",
+    "pendingApprovals": "Pending approvals",
+    "orderApprovals": "Order approvals",
+    "contracts": "Contracts",
     "settings": "Settings",
     "stores": "Stores",
     "languages": "Languages",
     "currencies": "Currencies",
-    "taxes": "Taxes"
+    "taxes": "Taxes",
+    "lowStock": "Low stock",
+    "warehouses": "Warehouses",
+    "stockAdjustment": "Adjust stock",
+    "stockTransfer": "Transfer",
+    "inventoryHistory": "Stock history",
+    "payment": "Payments",
+    "paymentGateways": "Payment gateways",
+    "transactions": "Transactions",
+    "refunds": "Refunds",
+    "captured": "Captured",
+    "paymentLogs": "Payment logs",
+    "shipping": "Shipping",
+    "shippingMethods": "Shipping methods",
+    "shippingZones": "Shipping zones",
+    "shippingRates": "Rates",
+    "shippingCompanies": "Carriers",
+    "reports": "Reports",
+    "salesReports": "Sales",
+    "productReports": "Products",
+    "inventoryReports": "Inventory",
+    "customerReports": "Customers",
+    "averageOrderValue": "Avg. order value"
   },
   "pricing": {
     "retail": "Retail",
@@ -285,6 +342,20 @@
     "timeBased": "Time-based",
     "regional": "Regional",
     "currency": "Currency"
+  },
+  "discount": {
+    "engine": "Discount engine",
+    "product": "Product discount",
+    "category": "Category discount",
+    "brand": "Brand discount",
+    "customer": "Customer discount",
+    "customerGroup": "Customer group discount",
+    "invoice": "Invoice discount",
+    "quantity": "Quantity discount",
+    "seasonal": "Seasonal",
+    "bxgy": "Buy X Get Y",
+    "bundle": "Bundle",
+    "freeShipping": "Free shipping"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -312,6 +383,38 @@
     "contactTitle": "Contact us",
     "contactBody": "Have a question about an order, partnership, or wholesale account? Reach out and our team will get back to you shortly.",
     "faqTitle": "Frequently asked questions",
-    "faqBody": "Find answers about shipping, returns, wholesale accounts, pricing, and order tracking. If you need more help, contact our support team."
+    "faqBody": "Find answers about shipping, returns, wholesale accounts, pricing, and order tracking. If you need more help, contact our support team.",
+    "blogTitle": "Blog",
+    "blogSubtitle": "Insights on retail, wholesale, and marketplace commerce.",
+    "privacyTitle": "Privacy policy",
+    "privacyIntro": "We respect your privacy and only collect information needed to operate NextFusion Commerce securely.",
+    "privacyDataTitle": "Data we collect",
+    "privacyDataBody": "Account details, order history, device information, and support conversations used to fulfill purchases and improve the service.",
+    "privacyUseTitle": "How we use data",
+    "privacyUseBody": "We process data to authenticate users, complete checkout, prevent fraud, and send transactional notifications.",
+    "privacyRightsTitle": "Your rights",
+    "privacyRightsBody": "You may request access, correction, or deletion of personal data by contacting support, subject to legal retention requirements.",
+    "termsTitle": "Terms & conditions",
+    "termsIntro": "By using NextFusion Commerce you agree to these terms for shopping, wholesale accounts, and marketplace selling.",
+    "termsAccountsTitle": "Accounts",
+    "termsAccountsBody": "You are responsible for safeguarding credentials and for activity under your account, including wholesale and seller roles.",
+    "termsOrdersTitle": "Orders & payments",
+    "termsOrdersBody": "Prices, taxes, and shipping shown at checkout apply to the order. Wholesale terms may include MOQ, credit limits, and approval workflows.",
+    "termsLiabilityTitle": "Liability",
+    "termsLiabilityBody": "We provide the platform as available. Sellers remain responsible for their catalog accuracy, fulfillment, and applicable regulations."
+  },
+  "seller": {
+    "title": "Seller portal",
+    "dashboard": "Seller dashboard",
+    "products": "Products",
+    "orders": "Orders",
+    "inventory": "Inventory",
+    "reports": "Reports",
+    "withdrawals": "Withdrawals",
+    "gmv": "GMV",
+    "balance": "Available balance",
+    "lowStock": "Low stock",
+    "topProducts": "Top products",
+    "requestPayout": "Request payout"
   }
 }
