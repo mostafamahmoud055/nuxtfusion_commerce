@@ -19,7 +19,7 @@
       <v-col cols="12" sm="4">
         <v-card class="dashboard-card" elevation="0">
           <p class="text-caption text-medium-emphasis mb-1">{{ t('nav.wishlist') }}</p>
-          <p class="text-h4 font-weight-bold dashboard-stat-value mb-0">{{ wishlist.items.length }}</p>
+          <p class="text-h4 font-weight-bold dashboard-stat-value mb-0">{{ wishlist.count }}</p>
         </v-card>
       </v-col>
       <v-col cols="12" sm="4">
