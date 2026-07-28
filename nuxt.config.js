@@ -44,7 +44,9 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/logo.png' },
+        { key: 'favicon', rel: 'icon', type: 'image/png', href: '/logo.png' },
+        { key: 'shortcut-icon', rel: 'shortcut icon', type: 'image/png', href: '/logo.png' },
+        { key: 'apple-touch-icon', rel: 'apple-touch-icon', href: '/logo.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
