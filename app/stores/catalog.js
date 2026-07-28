@@ -170,7 +170,7 @@ export const useCatalogStore = defineStore('catalog', () => {
       sku: payload.sku || existing?.sku || `SKU-${Date.now().toString().slice(-6)}`,
       brandId: payload.brandId || existing?.brandId || brands.value[0]?.id || null,
       categoryId: payload.categoryId || existing?.categoryId || categories.value[0]?.id || null,
-      image: payload.image || existing?.image || `https://picsum.photos/seed/${id}/600/600`,
+      image: payload.image || existing?.image || `https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&h=600&q=80&sig=${id}`,
       retailPrice: Number(payload.retailPrice ?? existing?.retailPrice ?? 0),
       wholesalePrice: Number(payload.wholesalePrice ?? existing?.wholesalePrice ?? 0),
       compareAtPrice: Number(payload.compareAtPrice ?? existing?.compareAtPrice ?? 0) || null,

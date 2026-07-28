@@ -13,16 +13,16 @@ export const orders = [
     items: [
       {
         productId: 'prod-wireless-headset',
-        name: { en: 'Wireless Headset Pro', ar: 'سماعة رأس لاسلكية برو' },
-        sku: 'NT-HS-001',
+        name: { en: 'Classic Cotton Tee', ar: 'تيشيرت قطني كلاسيك' },
+        sku: 'UT-TS-001',
         qty: 1,
         unitPrice: 1299,
         lineTotal: 1299,
       },
       {
         productId: 'prod-ballpoint-pens',
-        name: { en: 'Ballpoint Pen Pack (50)', ar: 'عبوة أقلام جافة (50)' },
-        sku: 'OP-PN-050',
+        name: { en: 'Knit Crop Cardigan', ar: 'كارديجان محبوك قصير' },
+        sku: 'SL-CD-050',
         qty: 2,
         unitPrice: 79,
         lineTotal: 158,
@@ -55,8 +55,8 @@ export const orders = [
     items: [
       {
         productId: 'prod-wireless-headset',
-        name: { en: 'Wireless Headset Pro', ar: 'سماعة رأس لاسلكية برو' },
-        sku: 'NT-HS-001',
+        name: { en: 'Classic Cotton Tee', ar: 'تيشيرت قطني كلاسيك' },
+        sku: 'UT-TS-001',
         qty: 1,
         unitPrice: 1299,
         lineTotal: 1299,
@@ -90,8 +90,8 @@ export const orders = [
     items: [
       {
         productId: 'prod-ergonomic-chair',
-        name: { en: 'Ergonomic Mesh Chair', ar: 'كرسي شبكي مريح' },
-        sku: 'EF-CH-100',
+        name: { en: 'Tailored Blazer', ar: 'بليزر مفصل' },
+        sku: 'AT-BL-100',
         qty: 1,
         unitPrice: 4599,
         lineTotal: 4599,
@@ -125,16 +125,16 @@ export const orders = [
     items: [
       {
         productId: 'prod-a4-copy-paper',
-        name: { en: 'A4 Copy Paper Box (5 Reams)', ar: 'صندوق ورق تصوير A4 (5 رزم)' },
-        sku: 'OP-PP-080',
+        name: { en: 'Floral Midi Dress', ar: 'فستان ميدي مورد' },
+        sku: 'SL-DR-080',
         qty: 80,
         unitPrice: 129,
         lineTotal: 10320,
       },
       {
         productId: 'prod-ballpoint-pens',
-        name: { en: 'Ballpoint Pen Pack (50)', ar: 'عبوة أقلام جافة (50)' },
-        sku: 'OP-PN-050',
+        name: { en: 'Knit Crop Cardigan', ar: 'كارديجان محبوك قصير' },
+        sku: 'SL-CD-050',
         qty: 40,
         unitPrice: 42,
         lineTotal: 1680,
@@ -168,16 +168,16 @@ export const orders = [
     items: [
       {
         productId: 'prod-usb-c-dock',
-        name: { en: 'USB-C Docking Station', ar: 'محطة إرساء USB-C' },
-        sku: 'NT-DK-014',
+        name: { en: 'Linen Summer Shirt', ar: 'قميص كتّان صيفي' },
+        sku: 'UT-SH-014',
         qty: 25,
         unitPrice: 1799,
         lineTotal: 44975,
       },
       {
         productId: 'prod-mechanical-keyboard',
-        name: { en: 'Mechanical Keyboard RGB', ar: 'لوحة مفاتيح ميكانيكية RGB' },
-        sku: 'NT-KB-220',
+        name: { en: 'Slim Chino Trousers', ar: 'بنطلون تشينو سليم' },
+        sku: 'UT-CH-220',
         qty: 15,
         unitPrice: 1399,
         lineTotal: 20985,
@@ -211,16 +211,16 @@ export const orders = [
     items: [
       {
         productId: 'prod-shipping-boxes',
-        name: { en: 'Corrugated Shipping Boxes (25)', ar: 'صناديق شحن مموجة (25)' },
-        sku: 'PW-BX-025',
+        name: { en: 'City Runner Sneakers', ar: 'سنيكرز سيتي رانر' },
+        sku: 'SC-SN-025',
         qty: 100,
         unitPrice: 169,
         lineTotal: 16900,
       },
       {
         productId: 'prod-bubble-mailers',
-        name: { en: 'Padded Bubble Mailers (100)', ar: 'أغلفة فقاعات مبطنة (100)' },
-        sku: 'PW-ML-100',
+        name: { en: 'Chelsea Leather Boots', ar: 'بوت تشيلسي جلد' },
+        sku: 'SC-BT-100',
         qty: 20,
         unitPrice: 229,
         lineTotal: 4580,

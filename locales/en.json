@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "NextFusion Commerce",
-    "metaDescription": "Shop smarter with NextFusion Commerce — retail and wholesale ecommerce for modern businesses.",
+    "appName": "NextFlow",
+    "metaDescription": "Shop fashion with NextFlow — clothing for men, women, kids, plus accessories and shoes for retail and wholesale.",
     "loading": "Loading...",
     "empty": "Nothing here yet",
     "search": "Search",
@@ -75,8 +75,8 @@
     "bestSellers": "Best sellers"
   },
   "home": {
-    "heroTitle": "Everything your business needs to sell",
-    "heroSubtitle": "Discover retail and wholesale products with flexible pricing, fast checkout, and seamless order management.",
+    "heroTitle": "New season style, ready to wear",
+    "heroSubtitle": "Discover clothing for men, women, and kids — plus accessories and shoes with retail and wholesale pricing.",
     "shopNow": "Shop now",
     "featuredProducts": "Featured products",
     "newArrivals": "New arrivals",
@@ -89,7 +89,7 @@
     "newsletterSubtitle": "Get deals, new arrivals, and wholesale offers in your inbox.",
     "newsletterPlaceholder": "Enter your email",
     "newsletterCta": "Subscribe",
-    "footerAbout": "NextFusion Commerce powers modern retail and wholesale shopping experiences.",
+    "footerAbout": "NextFlow is a modern fashion store for retail shoppers and wholesale clothing buyers.",
     "footerRights": "All rights reserved."
   },
   "catalog": {

@@ -11,16 +11,16 @@ export const rfqs = [
     items: [
       {
         productId: 'prod-a4-copy-paper',
-        name: { en: 'A4 Copy Paper Box (5 Reams)', ar: 'صندوق ورق تصوير A4 (5 رزم)' },
-        sku: 'OP-PP-080',
+        name: { en: 'Floral Midi Dress', ar: 'فستان ميدي مورد' },
+        sku: 'SL-DR-080',
         qty: 200,
         targetPrice: 115,
         quotedPrice: 119,
       },
       {
         productId: 'prod-ballpoint-pens',
-        name: { en: 'Ballpoint Pen Pack (50)', ar: 'عبوة أقلام جافة (50)' },
-        sku: 'OP-PN-050',
+        name: { en: 'Knit Crop Cardigan', ar: 'كارديجان محبوك قصير' },
+        sku: 'SL-CD-050',
         qty: 150,
         targetPrice: 35,
         quotedPrice: 38,
@@ -37,20 +37,20 @@ export const rfqs = [
     company: 'Delta Tech Trading',
     email: 'purchasing@deltatech.eg',
     status: 'pending',
-    notes: 'Looking for volume pricing on docking stations for Q3 rollout.',
+    notes: 'Looking for volume pricing on linen shirts for Q3 boutique rollout.',
     items: [
       {
         productId: 'prod-usb-c-dock',
-        name: { en: 'USB-C Docking Station', ar: 'محطة إرساء USB-C' },
-        sku: 'NT-DK-014',
+        name: { en: 'Linen Summer Shirt', ar: 'قميص كتّان صيفي' },
+        sku: 'UT-SH-014',
         qty: 80,
         targetPrice: 1650,
         quotedPrice: null,
       },
       {
         productId: 'prod-monitor-arm',
-        name: { en: 'Dual Monitor Arm', ar: 'ذراع شاشات مزدوج' },
-        sku: 'EF-MA-050',
+        name: { en: 'Wool Blend Scarf', ar: 'وشاح صوف مخلوط' },
+        sku: 'AT-SC-050',
         qty: 80,
         targetPrice: 980,
         quotedPrice: null,
@@ -71,8 +71,8 @@ export const rfqs = [
     items: [
       {
         productId: 'prod-shipping-boxes',
-        name: { en: 'Corrugated Shipping Boxes (25)', ar: 'صناديق شحن مموجة (25)' },
-        sku: 'PW-BX-025',
+        name: { en: 'City Runner Sneakers', ar: 'سنيكرز سيتي رانر' },
+        sku: 'SC-SN-025',
         qty: 250,
         targetPrice: 160,
         quotedPrice: 165,
@@ -93,8 +93,8 @@ export const rfqs = [
     items: [
       {
         productId: 'prod-ergonomic-chair',
-        name: { en: 'Ergonomic Mesh Chair', ar: 'كرسي شبكي مريح' },
-        sku: 'EF-CH-100',
+        name: { en: 'Tailored Blazer', ar: 'بليزر مفصل' },
+        sku: 'AT-BL-100',
         qty: 40,
         targetPrice: 2800,
         quotedPrice: 3199,

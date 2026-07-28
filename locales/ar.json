@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "NextFusion Commerce",
-    "metaDescription": "تسوّق بذكاء مع NextFusion Commerce — منصة تجارة إلكترونية للبيع بالتجزئة والجملة للأعمال الحديثة.",
+    "appName": "NextFlow",
+    "metaDescription": "تسوّق الأزياء مع NextFlow — ملابس رجالي وحريمي وأطفال مع إكسسوارات وأحذية للتجزئة والجملة.",
     "loading": "جاري التحميل...",
     "empty": "لا يوجد محتوى بعد",
     "search": "بحث",
@@ -75,8 +75,8 @@
     "bestSellers": "الأكثر مبيعاً"
   },
   "home": {
-    "heroTitle": "كل ما تحتاجه أعمالك للبيع",
-    "heroSubtitle": "اكتشف منتجات التجزئة والجملة بأسعار مرنة ودفع سريع وإدارة طلبات سلسة.",
+    "heroTitle": "موسم جديد… جاهز للارتداء",
+    "heroSubtitle": "اكتشف ملابس رجالي وحريمي وأطفال مع إكسسوارات وأحذية بأسعار تجزئة وجملة.",
     "shopNow": "تسوّق الآن",
     "featuredProducts": "منتجات مميزة",
     "newArrivals": "وصل حديثاً",
@@ -89,7 +89,7 @@
     "newsletterSubtitle": "احصل على العروض والمنتجات الجديدة وفرص الجملة في بريدك.",
     "newsletterPlaceholder": "أدخل بريدك الإلكتروني",
     "newsletterCta": "اشترك",
-    "footerAbout": "تمكّن NextFusion Commerce تجارب تسوق حديثة للتجزئة والجملة.",
+    "footerAbout": "NextFlow متجر أزياء حديث للمتسوقين بالتجزئة ومشتري ملابس الجملة.",
     "footerRights": "جميع الحقوق محفوظة."
   },
   "catalog": {

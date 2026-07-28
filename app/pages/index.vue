@@ -22,10 +22,10 @@
           </v-col>
           <v-col cols="12" md="5" class="pa-4 pa-md-6">
             <img
-              src="https://picsum.photos/seed/nextflow-hero/800/560"
-              alt=""
+              src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&h=800&q=80"
+              alt="NextFlow fashion"
               class="rounded-xl"
-              loading="lazy"
+              loading="eager"
               referrerpolicy="no-referrer"
               style="width: 100%; height: auto; display: block; aspect-ratio: 16/11; object-fit: cover"
             >
