@@ -3,9 +3,8 @@
     <v-row align="start" align-sm="center" justify="center" class="auth-page__row ma-0">
       <v-col cols="12" sm="10" md="7" lg="5" xl="4" class="auth-page__col pa-0">
         <v-card class="auth-card" elevation="0" color="surface">
-          <div class="auth-header__brand mb-6 d-flex align-center ga-2 animate" style="--delay: 0">
-            <v-icon icon="mdi-fire" size="32" color="primary" />
-            <span class="text-h6 font-weight-bold">{{ t('common.appName') }}</span>
+          <div class="auth-header__brand mb-6 animate" style="--delay: 0">
+            <BrandLogo size="lg" block />
           </div>
 
           <h1 class="text-h4 font-weight-bold mb-2 auth-header__title animate" style="--delay: 1">

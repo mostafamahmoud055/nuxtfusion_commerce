@@ -8,11 +8,8 @@
       class="storefront-bar px-2 px-md-4"
       border="b"
     >
-      <NuxtLink to="/" class="d-flex align-center text-decoration-none ga-2 me-4">
-        <v-icon icon="mdi-fire" size="28" class="brand-accent" />
-        <span class="text-h6 font-weight-bold text-high-emphasis d-none d-sm-inline">
-          NextFlow
-        </span>
+      <NuxtLink to="/" class="d-flex align-center text-decoration-none me-4">
+        <BrandLogo size="md" />
       </NuxtLink>
 
       <div class="d-none d-md-flex align-center ga-1 flex-grow-1">

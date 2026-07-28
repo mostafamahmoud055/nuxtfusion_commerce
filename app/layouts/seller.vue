@@ -1,8 +1,8 @@
 <template>
   <v-layout class="app-layout" :class="isRail ? 'is-rail' : 'is-expanded'">
     <v-app-bar flat elevation="0" color="background" height="80" class="px-4">
-      <NuxtLink to="/seller" class="d-flex align-center text-decoration-none ga-2">
-        <v-icon icon="mdi-storefront-outline" size="28" class="brand-accent" />
+      <NuxtLink to="/seller" class="d-flex align-center text-decoration-none ga-3">
+        <BrandLogo size="sm" :height="32" />
         <span class="text-h6 font-weight-bold text-high-emphasis">{{ t('seller.title') }}</span>
       </NuxtLink>
       <v-spacer />

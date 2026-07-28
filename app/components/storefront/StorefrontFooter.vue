@@ -3,9 +3,8 @@
     <v-container class="app-page">
       <v-row>
         <v-col cols="12" md="4">
-          <div class="d-flex align-center ga-2 mb-3">
-            <v-icon icon="mdi-fire" class="brand-accent" />
-            <span class="text-h6 font-weight-bold">NextFlow</span>
+          <div class="mb-3">
+            <BrandLogo size="md" />
           </div>
           <p class="text-body-2 text-medium-emphasis">
             {{ t('home.footerAbout') }}
